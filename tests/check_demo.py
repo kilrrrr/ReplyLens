@@ -1,0 +1,45 @@
+from launch import browser,base
+import json
+version=json.loads((base/'ReplyLens/manifest.json').read_text(encoding='utf-8'))['version']
+from playwright.sync_api import expect
+with browser() as (ctx,url):
+    tab=ctx.new_page()
+    tab.on('pageerror',lambda e: print('ERROR',e))
+    tab.on('console',lambda m:print(m.text) if m.type=='error' else None)
+    tab.set_viewport_size({'width':1180,'height':920})
+    tab.goto((base/f'outputs/ReplyLens-Demo-{version}.html').as_uri())
+    loc=tab.locator
+    expect(loc('[data-rl-hidden]')).to_have_count(1,timeout=2500)
+    loc('#blue').check()
+    loc('#done').check()
+    expect(loc('[data-rl-hidden]')).to_have_count(5,timeout=2500)
+    def top(i):
+        return loc(f'[aria-label="Views: {i}"]').bounding_box()['y']
+    expect(loc('#sort')).to_be_checked()
+    assert top(1570)<top(185)
+    loc('[data-rl-ui=likes]').click()
+    expect(loc('#blue')).to_be_checked()
+    expect(loc('#likes')).to_be_checked()
+    assert top(185)<top(1570)
+    tab.wait_for_timeout(350)
+    tab.screenshot(path=str(base/'outputs/demo.png'))
+    loc('#blue').uncheck()
+    expect(loc('[data-rl-hidden]')).to_have_count(3)
+    assert top(918)<top(185)<top(1570)
+    loc('#blue').check()
+    loc('#native').check()
+    expect(loc('#blue')).to_be_checked()
+    expect(loc('[data-rl-hidden]')).to_have_count(5)
+    expect(loc('dialog')).to_have_count(0)
+    loc('[data-rl-ui=counter]').click()
+    expect(loc('[data-rl-ui=result]')).to_have_count(5)
+    loc('[data-rl-ui=close]').click()
+    loc('#home').check()
+    expect(loc('[data-rl-hidden]')).to_have_count(1)
+    loc('#thread').click()
+    expect(loc('[data-rl-hidden]')).to_have_count(5)
+    loc('#enabled').uncheck()
+    expect(loc('[data-rl-hidden]')).to_have_count(0)
+    tab.set_viewport_size({'width':390,'height':840})
+    assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    print('Demo checks passed')

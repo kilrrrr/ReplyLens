@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ReplyLens",
+  "short_name": "ReplyLens",
+  "version": "1.0",
+  "version_name": "v1.0",
+  "description": "Filter replies on X, hide conversations you’ve answered, and sort by views or likes without leaving the thread.",
+  "permissions": ["storage"],
+  "icons": {"16":"icons/16.png", "32":"icons/32.png", "48":"icons/48.png", "128":"icons/128.png"},
+  "action": {
+    "default_title": "ReplyLens",
+    "default_popup": "popup.html"
+  },
+  "options_page": "history.html",
+  "content_scripts": [{
+    "matches": ["https://x.com/*", "https://www.x.com/*"],
+    "js": ["rules.js", "tracker.js", "content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  }
+}

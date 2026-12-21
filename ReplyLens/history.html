@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply history · ReplyLens</title>
+<link href="ui.css" rel="stylesheet">
+<script src="rules.js" defer></script>
+<script src="history.js" defer></script>
+</head>
+<body class="history">
+<header><img width="38" height="38" src="icons/48.png" alt=""><h1>Reply history <small>ReplyLens v1.0</small></h1></header>
+<main>
+<section class="card">
+  <label class="row">Remember my replies on this device <input id="auto" type="checkbox" role="switch"></label>
+  <p>When X confirms that you sent a reply, ReplyLens saves the ID of the post you answered under your X handle. Opening the editor won’t save a record. If you turn this off, existing records still work.</p>
+  <p>Use the ✓ beside a reply to mark it as answered. Select <strong>Hidden</strong> to review filtered replies or remove a mark. If your own reply is still visible in a conversation, <strong>Unanswered</strong> can still hide that thread.</p>
+</section>
+<section class="card">
+  <h2>Import earlier replies</h2>
+  <p>Enter the handle for your X archive. Unzip the archive and choose <code>data/tweets.js</code> or its numbered parts. ReplyLens reads the files locally and saves only the IDs of posts you replied to.</p>
+  <label for="account">X handle</label>
+  <div class="actions"><input type="text" id="account" autocomplete="off" placeholder="@yourhandle" spellcheck="false" maxlength="16" list="accounts"><datalist id="accounts"></datalist><span id="stats"></span></div>
+  <input id="files" type="file" multiple accept=".js,.json" hidden>
+  <div class="actions"><button id="choose" class="primary" disabled>Choose archive files</button><button id="clear" class="danger" disabled>Clear account history</button></div>
+  <p id="result" role="status" aria-live="polite"></p>
+</section>
+<p>History stays in this browser profile, separate for each account. To include replies sent on other devices, import an updated archive. Clearing your history leaves your posts on X untouched.</p>
+<p><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+</main></body></html>

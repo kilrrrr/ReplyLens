@@ -1,0 +1,32 @@
+ReplyLens v1.0
+English edition for Chrome and Microsoft Edge
+
+Install from a ZIP
+Extract the package and keep the ReplyLens folder in a permanent location.
+In Chrome, open chrome://extensions. In Edge, open edge://extensions.
+Turn on Developer mode, choose Load unpacked and select the ReplyLens folder that contains manifest.json.
+Save any draft and reload open X tabs once. New settings take effect as soon as you change them.
+
+Try it offline
+Open ReplyLens-Demo.html to explore a fictional conversation. The example never reads your real history. Reload the demo to reset it.
+
+Filter a conversation
+Open a post on x.com. The ReplyLens toolbar appears below the post.
+• Blue only hides threads started by accounts without blue checks, including your replies in those threads.
+• Hide abuse looks for common direct insults in English and Chinese. It can miss indirect insults and misread quotes.
+• Unanswered hides whole threads you’ve answered. ReplyLens can use your saved history or replies X displays in that thread. A ✓ beside a reply lets you mark it manually.
+• Hide mine hides your own replies in the remaining threads.
+• Select Hidden to see each hidden reply and its reason. The two numbers show how many unique replies were hidden and how many were seen during this visit, including nested replies. Platform ads are excluded from both counts.
+• Click the ReplyLens name to pause or resume. Use the popup for promotions, comma-separated muted words and the option to hide posts you directly answered on Home.
+
+Sort the replies
+Choose Views or Likes. Only the top-level reply determines the position of each thread. Replies under it stay attached. Quotes, nested counts and hidden threads do not compete for rank. Click the active sort again for X order. Your filters stay on.
+ReplyLens can sort continuous groups of replies currently loaded on the page. X can remove distant replies as you scroll. New groups stay separate while you read. Select ↻ to re-sort the replies currently loaded. Missing counts go last.
+
+Your history
+Open Reply history & import from the popup to control automatic recording, clear one account’s local history or import data/tweets.js from that account’s extracted X archive. Only choose archive files you trust. Clearing these records does not remove anything on X. See the privacy policy on that page for details.
+
+Troubleshooting
+If a toolbar is missing, sign in to X and open a post. Save any drafts before reloading. If two copies of the toolbar appear, disable one of the installed copies. ReplyLens uses the website’s visible structure and may need updates when X changes it.
+
+ReplyLens is independent of X.

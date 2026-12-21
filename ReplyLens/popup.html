@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReplyLens</title>
+<link href="ui.css" rel="stylesheet">
+<script src="rules.js" defer></script>
+<script src="popup.js" defer></script>
+</head>
+<body class="popup">
+<header>
+  <img width="34" height="34" src="icons/48.png" alt="">
+  <h1>ReplyLens <small>v1.0</small></h1>
+  <label class="power"><span id="powerLabel">On</span><input type="checkbox" role="switch" id="enabled" aria-label="Enable ReplyLens"></label>
+</header>
+<main>
+  <div class="meter"><span id="status" role="status">Connecting to X…</span><b id="count"></b></div>
+  <div id="coverage" hidden></div>
+  <div class="heading"><h2>Replies</h2><span>Changes save automatically</span></div>
+  <section class="card">
+    <div class="row ordering" role="radiogroup" aria-label="Sort loaded top-level replies">
+      <b>Sort by</b>
+      <div class="choices">
+        <label><input type="radio" name="ranking" id="native"><span>X order</span></label>
+        <label><input type="radio" name="ranking" id="sort"><span>Views ↓</span></label>
+        <label><input type="radio" name="ranking" id="likes"><span>Likes ↓</span></label>
+      </div>
+    </div>
+    <label class="row">
+      <svg class="blue" viewBox="0 0 24 24"><path d="M9 4a4 4 0 0 1 6 0 4 4 0 0 1 5 5 4 4 0 0 1 0 6 4 4 0 0 1-5 5 4 4 0 0 1-6 0 4 4 0 0 1-5-5 4 4 0 0 1 0-6 4 4 0 0 1 5-5Z"/><path d="m8.6 12 2.3 2.4 4.7-5"/></svg>
+      <span>Blue checks only</span><small id="blueHint">Whole threads</small><input id="blue" type="checkbox" role="switch" aria-label="Blue checks only">
+    </label>
+    <label class="row">
+      <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 6 4 9 8 11 4-2 8-5 8-11V5zM9 11l2 2 4-4"/></svg>
+      <span>Hide abusive replies</span><input id="rude" type="checkbox" role="switch">
+    </label>
+    <label class="row">
+      <svg viewBox="0 0 24 24"><path d="m2 12 4 4 8-9m-4 7 2 2 9-9"/></svg>
+      <span>Hide threads I’ve replied to</span><input id="done" type="checkbox" role="switch">
+    </label>
+    <label class="row">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+      <span>Hide my replies</span><input id="own" type="checkbox" role="switch">
+    </label>
+    <label class="row">
+      <svg viewBox="0 0 24 24"><path d="M4 10v4h4l11 4V6L8 10zM8 14l2 6H7l-2-6m3-4v4M3 3l18 18"/></svg>
+      <span>Hide ads and promotions</span><input id="promo" type="checkbox" role="switch">
+    </label>
+  </section>
+  <label class="words" for="keywords">Muted words <span id="wordCount">Separate with commas</span></label>
+  <input type="text" id="keywords" placeholder="e.g. giveaway, follow back, join my group" maxlength="2500" autocomplete="off" spellcheck="false">
+  <section class="card extra">
+    <label class="row">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>
+      <span>Hide posts I’ve replied to on Home</span><input id="home" type="checkbox" role="switch">
+    </label>
+  </section>
+  <p class="error" id="error" role="alert" hidden></p>
+</main>
+<footer>
+  <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>On this device</span>
+  <button id="history">Reply history &amp; import ›</button>
+</footer>
+</body></html>
