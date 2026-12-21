@@ -122,4 +122,4 @@ The abuse and promotion filters use text patterns. They can misread quotations o
 
 ---
 
-Made by [@kilrrrr](https://github.com/kilrrrr) · ReplyLens is an independent project unaffiliated with X.
+Made by [@kilrrrr](https://github.com/kilrrrr) | [@Ethanviann](https://x.com/Ethanviann)· ReplyLens is an independent project unaffiliated with X.
